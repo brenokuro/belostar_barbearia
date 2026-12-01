@@ -1,0 +1,12 @@
+import React, { useState } from 'react';
+import { MapPin, Send, CheckCircle } from 'lucide-react';
+
+export const Contact: React.FC = () => {
+  const [sent, setSent] = useState(false);
+  return <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-12">
+    <div className="text-center space-y-4"><span className="text-luxury-gold text-xs uppercase tracking-[.2em] font-semibold">Contato & localização</span><h1 className="text-3xl md:text-5xl font-black font-display">Visite a CLASSIC.</h1><p className="text-gray-400 max-w-xl mx-auto text-sm">Venha conhecer nosso espaço ou agende seu próximo horário online.</p></div>
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-10"><div className="space-y-6"><div className="glass-card p-7 space-y-4"><MapPin className="w-7 h-7 text-luxury-gold" /><h2 className="text-2xl font-display text-white">Onde estamos</h2><p className="text-gray-400 leading-relaxed">Avenida João Ferraz Neto, 1027<br />Jardim Ferreira Dias, Jaú – SP.</p></div><div className="rounded-md overflow-hidden border border-white/10 h-80"><iframe title="Mapa da Barbearia CLASSIC" src="https://www.google.com/maps?q=Avenida%20Jo%C3%A3o%20Ferraz%20Neto%2C%201027%2C%20Jardim%20Ferreira%20Dias%2C%20Ja%C3%BA%20SP&output=embed" width="100%" height="100%" style={{ border: 0 }} loading="lazy" /></div></div>
+      <div className="glass-card p-7 md:p-8"><h2 className="text-2xl font-display text-white mb-3">Envie uma mensagem</h2><p className="text-sm text-gray-400 mb-7">Use este canal para dúvidas e solicitações. Para marcar um horário, utilize o agendamento online.</p>{sent ? <div className="min-h-72 flex flex-col justify-center items-center text-center gap-4"><CheckCircle className="w-14 h-14 text-green-500" /><h3 className="font-display text-xl text-white">Mensagem enviada!</h3><p className="text-sm text-gray-400">Recebemos seu contato.</p></div> : <form onSubmit={(e) => { e.preventDefault(); setSent(true); }} className="space-y-5"><label className="block text-xs uppercase tracking-widest text-gray-400">Nome<input required className="input-field mt-2" /></label><label className="block text-xs uppercase tracking-widest text-gray-400">E-mail<input required type="email" className="input-field mt-2" /></label><label className="block text-xs uppercase tracking-widest text-gray-400">Mensagem<textarea required rows={5} className="input-field mt-2 resize-none" /></label><button className="btn-gold w-full flex justify-center gap-2"><Send className="w-4 h-4" />Enviar mensagem</button></form>}</div>
+    </div>
+  </div>;
+};

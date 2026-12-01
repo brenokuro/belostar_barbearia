@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-luxury-charcoal-black text-gray-200 antialiased font-sans selection:bg-luxury-gold selection:text-luxury-charcoal-black;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-wide text-white;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-luxury-charcoal/90 backdrop-blur-md border border-slate-400/10 rounded-md shadow-2xl;
+  }
+
+  .glass-card-hover {
+    @apply transition-all duration-300 hover:border-luxury-gold/30 hover:bg-luxury-charcoal/90;
+  }
+
+  .btn-gold {
+    @apply px-6 py-3 bg-luxury-gold text-luxury-charcoal-black font-semibold rounded-md shadow-lg tracking-wider uppercase text-sm
+           hover:bg-luxury-gold-light focus:outline-none focus:ring-2 focus:ring-luxury-gold
+           focus:ring-offset-2 focus:ring-offset-luxury-charcoal-black transition-all duration-300 transform active:scale-95;
+  }
+
+  .btn-outline {
+    @apply px-6 py-3 border border-luxury-gold text-luxury-gold font-semibold rounded-md tracking-wider
+           uppercase text-sm hover:bg-luxury-gold/10 focus:outline-none focus:ring-2 focus:ring-luxury-gold 
+           focus:ring-offset-2 focus:ring-offset-luxury-charcoal-black transition-all duration-300 transform active:scale-95;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 bg-luxury-charcoal border border-white/10 rounded-md text-white placeholder-gray-500
+           focus:outline-none focus:ring-2 focus:ring-luxury-gold focus:border-transparent transition-all duration-300;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-luxury-charcoal-black;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-luxury-charcoal rounded-md border-2 border-luxury-charcoal-black hover:bg-luxury-gold/50 transition-colors;
+}
+
+.nav-link-gold {
+  @apply relative text-gray-300 hover:text-white transition-colors duration-300 py-1;
+}
+
+.nav-link-gold::after {
+  content: '';
+  @apply absolute bottom-0 left-0 w-0 h-[2px] bg-luxury-gold transition-all duration-300;
+}
+
+.nav-link-gold:hover::after {
+  @apply w-full;
+}
